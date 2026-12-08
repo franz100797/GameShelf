@@ -45,6 +45,32 @@ app.listen(3000, () => {
 
 app.post("/games", (req, res) => {
   const newGame = req.body;
+  // Titel validieren
+  if (!newGame.title || !newGame.title.trim()) {
+    return res.status(400).json({
+      message: "Der Titel darf nicht leer sein!",
+    });
+  }
+
+  // Titel bereinigen
+  newGame.title = newGame.title.trim();
+
+  // Genre validieren
+  if (!newGame.genre || !newGame.genre.trim()) {
+    return res.status(400).json({
+      message: "Das Genre darf nicht leer sein!",
+    });
+  }
+
+  // Genre bereinigen
+  newGame.genre = newGame.genre.trim();
+
+  // Alter validieren
+  if (!Number.isFinite(newGame.age) || newGame.age <= 0) {
+    return res.status(400).json({
+      message: "Das Alter muss eine positive Zahl sein!",
+    });
+  }
 
   games.push(newGame);
 
